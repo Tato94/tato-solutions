@@ -1,0 +1,319 @@
+/* Variables de Color (Estilo Neón de tu logo) */
+:root {
+    --bg-dark: #070f1e;
+    --card-bg: #0d1b33;
+    --neon-blue: #00d2ff;
+    --neon-glow: #0066ff;
+    --text-white: #ffffff;
+    --text-gray: #a0aec0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+/* Encabezado */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(7, 15, 30, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--text-white);
+}
+
+.logo span {
+    color: var(--neon-blue);
+}
+
+.spin {
+    animation: spin 4s linear infinite;
+    color: var(--neon-blue);
+    margin-right: 8px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--neon-blue);
+}
+
+/* Sección Hero */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 8%;
+    min-height: 80vh;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.text-gradient {
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    color: var(--text-gray);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, var(--neon-glow), var(--neon-blue));
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+    transition: 0.3s transform, 0.3s box-shadow;
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.7);
+}
+
+/* --- Nuevos estilos para la imagen dentro del círculo --- */
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1; /* Permite que ocupe el espacio disponible */
+}
+
+.tech-circle-wrapper {
+    position: relative;
+    width: 300px; /* Tamaño del contenedor */
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tech-circle {
+    position: absolute; /* Para que el wrapper sea su referencia */
+    width: 100%;
+    height: 100%;
+    border: 4px dashed var(--neon-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 30px var(--neon-glow);
+    animation: spin 20s linear infinite;
+    z-index: 1; /* Capa base */
+}
+
+.monitor-image {
+    position: absolute; /* Sobre el círculo */
+    width: 90%; /* Se ajusta dentro del círculo */
+    height: 90%; /* Se ajusta dentro del círculo */
+    object-fit: cover; /* Recorta la imagen para llenar el espacio sin deformar */
+    border-radius: 50%; /* Recorta la imagen en forma de círculo */
+    z-index: 2; /* Sobre el círculo */
+    /* Pequeño degradado interior para un efecto de profundidad */
+    box-shadow: inset 0 0 15px rgba(0, 210, 255, 0.3);
+}
+/* -------------------------------------------------------- */
+
+/* Servicios */
+.services {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.services h2, .carousel-section h2 {
+    font-size: 36px;
+    margin-bottom: 40px;
+}
+
+.services h2 span, .carousel-section h2 span {
+    color: var(--neon-blue);
+}
+
+.services-grid {
+    display: grid;
+    /* Por defecto en pantallas pequeñas o medianas usará columnas flexibles */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* Forzar distribución 3 y 2 específicamente en computadoras de escritorio */
+@media (min-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    /* Las primeras 3 tarjetas ocupan 2 columnas cada una (Fila 1) */
+    .services-grid .service-card:nth-child(1),
+    .services-grid .service-card:nth-child(2),
+    .services-grid .service-card:nth-child(3) {
+        grid-column: span 2;
+    }
+
+    /* La cuarta tarjeta se salta 1 columna para centrar el bloque de abajo (Fila 2) */
+    .services-grid .service-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    /* La quinta tarjeta se posiciona al lado de la cuarta */
+    .services-grid .service-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+.service-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 210, 255, 0.1);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.15);
+}
+
+.service-icon {
+    font-size: 40px;
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+.service-card p {
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* Carrusel de Visual Studio Code e IA (Efecto Manual/Automático) */
+.carousel-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 15px;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-slide {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+    display: flex;
+}
+
+.carousel-slide i {
+    font-size: 50px;
+    color: var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--neon-blue);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #040914;
+    border-top: 1px solid rgba(0, 210, 255, 0.1);
+    font-size: 14px;
+    color: var(--text-gray);
+}
+
+/* Animaciones */
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Adaptabilidad / Diseño Responsivo (Mobile First / Adaptable) */
+@media (max-width: 768px) {
+    header { padding: 15px 5%; flex-direction: column; gap: 10px; }
+    .hero { flex-direction: column; text-align: center; padding: 40px 5%; }
+    .hero-content { margin-bottom: 40px; }
+    
+    /* Adaptación para la imagen y el círculo en móvil */
+    .tech-circle-wrapper {
+        width: 200px;
+        height: 200px;
+    }
+}
